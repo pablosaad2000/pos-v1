@@ -1,0 +1,7 @@
+{
+  "name": "QuickBite QR Ordering System",
+  "description": "A comprehensive mobile-first QR-based restaurant management system featuring customer self-ordering, real-time cashier dashboard, kitchen display system (KDS), and admin analytics.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

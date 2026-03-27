@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: "Cairo", "Tajawal", sans-serif;
+
+  /* Brand Colors - Premium Luxury Palette */
+  --color-primary: var(--primary-color, #10b981);
+  --color-primary-foreground: #ffffff;
+  
+  --color-gold: #d4af37;
+  --color-gold-light: #f9f1d7;
+  
+  --color-secondary: #0f172a;
+  --color-secondary-foreground: #ffffff;
+
+  --color-accent: var(--accent-color, #f59e0b);
+  --color-accent-foreground: #ffffff;
+
+  /* Neutrals */
+  --color-background: #fdfdfd;
+  --color-foreground: #1a1a1a;
+
+  --color-card: #ffffff;
+  --color-card-foreground: #1a1a1a;
+
+  --color-popover: #ffffff;
+  --color-popover-foreground: #1a1a1a;
+
+  --color-border: #f1f1f1;
+  --color-input: #f8f8f8;
+  --color-ring: var(--primary-color, #10b981);
+
+  /* Status Colors */
+  --color-success: #059669;
+  --color-error: #dc2626;
+  --color-warning: #d97706;
+  --color-info: #2563eb;
+
+  /* Radius */
+  --radius-sm: calc(var(--border-radius, 0.75rem) * 0.6);
+  --radius-md: var(--border-radius, 0.75rem);
+  --radius-lg: calc(var(--border-radius, 0.75rem) * 1.3);
+  --radius-xl: calc(var(--border-radius, 0.75rem) * 1.6);
+  --radius-2xl: calc(var(--border-radius, 0.75rem) * 2.3);
+  --radius-3xl: calc(var(--border-radius, 0.75rem) * 3.3);
+  --radius-4xl: calc(var(--border-radius, 0.75rem) * 5.3);
+
+  /* Shadows */
+  --shadow-premium: 0 10px 40px -10px rgba(0, 0, 0, 0.05), 0 5px 20px -5px rgba(0, 0, 0, 0.02);
+  --shadow-luxury: 0 30px 60px -12px rgba(0, 0, 0, 0.15), 0 18px 36px -18px rgba(0, 0, 0, 0.1);
+  --shadow-luxury-lg: 0 50px 100px -20px rgba(0, 0, 0, 0.25), 0 30px 60px -30px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 30px rgba(16, 185, 129, 0.3);
+  --shadow-gold-glow: 0 0 40px rgba(212, 175, 55, 0.4);
+  --shadow-inner: inset 0 2px 4px 0 rgba(0, 0, 0, 0.03);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-none;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-primary/10;
+    background-image: radial-gradient(circle at 2px 2px, rgba(0,0,0,0.02) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+  .dark body {
+    background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.02) 1px, transparent 0);
+  }
+
+  /* Luxury Scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 10px;
+    transition: background 0.3s;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(16, 185, 129, 0.3);
+  }
+  .font-arabic {
+    @apply font-arabic;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .theme-bg { @apply bg-background transition-colors duration-700; }
+  .theme-surface { @apply bg-card transition-colors duration-700; }
+  .theme-elevated { @apply bg-card border-t border-border transition-colors duration-700; }
+  .theme-text { @apply text-foreground transition-colors duration-700; }
+  .theme-text-muted { @apply text-stone-400 transition-colors duration-700; }
+  .theme-border { @apply border-border transition-colors duration-700; }
+  
+  .glass {
+    @apply backdrop-blur-3xl bg-white/60 border border-white/30;
+  }
+
+  .glass-apple {
+    @apply backdrop-blur-2xl bg-white/40 border border-white/20 shadow-sm;
+  }
+  
+  .glass-dark {
+    @apply backdrop-blur-3xl bg-black/50 border border-white/5;
+  }
+
+  .luxury-card {
+    @apply bg-white dark:bg-[#1c1917] border border-white/20 dark:border-white/10 shadow-luxury hover:shadow-luxury-lg transition-all duration-700;
+  }
+
+  .premium-gradient {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  }
+
+  .gold-gradient {
+    background: linear-gradient(135deg, #d4af37 0%, #f9f1d7 50%, #d4af37 100%);
+  }
+
+  .cinematic-overlay {
+    background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 50%, rgba(0,0,0,0.9) 100%);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.4);
+  }
+
+  .text-gold-glow {
+    text-shadow: 0 0 20px rgba(212, 175, 55, 0.4);
+  }
+
+  .vertical-text {
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+  }
+
+  .magazine-title {
+    @apply font-black tracking-tighter leading-[0.85] uppercase italic;
+    font-size: clamp(2.5rem, 10vw, 8rem);
+  }
+
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .section-divider {
+    @apply h-px w-full bg-neutral-200 dark:bg-neutral-800 my-12;
+  }
+
+  .cinematic-zoom {
+    @apply overflow-hidden;
+  }
+  .cinematic-zoom img {
+    @apply transition-transform duration-[2000ms] ease-out;
+  }
+  .cinematic-zoom:hover img {
+    @apply scale-110;
+  }
+}
+
+/* Dark Mode Overrides */
+.dark {
+  --color-background: #0c0a09;
+  --color-foreground: #f5f5f4;
+
+  --color-card: #1c1917;
+  --color-card-foreground: #f5f5f4;
+
+  --color-popover: #1c1917;
+  --color-popover-foreground: #f5f5f4;
+
+  --color-border: #292524;
+  --color-input: #292524;
+  
+  --color-secondary: #292524;
+  --color-secondary-foreground: #f5f5f4;
+
+  .theme-text-muted { @apply text-stone-500; }
+  
+  .glass {
+    @apply backdrop-blur-3xl bg-black/60 border border-white/5;
+  }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animate-fade-in {
+  animation: fade-in 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
